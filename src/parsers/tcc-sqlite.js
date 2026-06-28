@@ -1,8 +1,8 @@
 // TCC.db reader — sensitive privacy permissions.
 //
-// Ported from _read_tcc / _tcc_access_label in Surveillance.py. Reads the `access`
-// table for the surveillance-relevant services (microphone, camera, photos, motion,
-// location) and decodes the access value exactly as iLEAPP's tcc.py does:
+// Ported from _read_tcc / _tcc_access_label in the forensic reference module. Reads
+// the `access` table for the surveillance-relevant services (microphone, camera,
+// photos, motion, location) and decodes the access value the same standard way:
 //   modern schema (auth_value column): 0=Not allowed, 2=Allowed, 3=Limited
 //   legacy schema (allowed column)   : 0=Not allowed, 1=Allowed
 //

@@ -59,6 +59,13 @@ for (const file of walk(join(root, 'src'))) {
   });
 }
 
+// --- 3. The internal reference module is never named on the public surface ---
+// (Locked project decision: index.html + everything under src/ is served publicly.)
+for (const file of [join(root, 'index.html'), ...walk(join(root, 'src'))]) {
+  const text = readFileSync(file, 'utf8');
+  if (/ileapp/i.test(text)) problems.push(`${relative(root, file)}: must not name the internal reference module`);
+}
+
 if (problems.length) {
   console.error('NO-NETWORK CHECK FAILED:\n' + problems.map((p) => '  - ' + p).join('\n'));
   process.exit(1);

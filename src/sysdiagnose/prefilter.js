@@ -2,8 +2,8 @@
 //
 // Only files a sysdiagnose collector actually reads are kept; the rest of the
 // archive streams past and is discarded. Patterns mirror the sysdiagnose source
-// paths in the forensic parser (Surveillance.py). `*` matches any characters
-// including `/` (fnmatch semantics, as iLEAPP uses).
+// paths in the forensic reference module. `*` matches any characters including
+// `/` (fnmatch semantics, as the reference module uses).
 //
 // Categories:
 //   'collect'      → buffer the (small) file in memory for parsing

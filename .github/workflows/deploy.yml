@@ -48,10 +48,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+
+      # Publish only what the site needs to run. Dev-only files (tests, tooling,
+      # HANDOFF.md, package.json) are NOT served — this also keeps the internal
+      # reference-module name off the public site.
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp index.html .nojekyll _site/
+          cp -R src vendor data _site/
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
