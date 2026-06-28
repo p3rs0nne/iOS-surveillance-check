@@ -1,0 +1,57 @@
+name: CI & Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deploy at a time; let an in-progress run finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate app list + no-network guard
+        run: |
+          node tools/validate-app-list.mjs
+          node tools/check-no-network.mjs
+
+      - name: Generated files are up to date
+        run: |
+          node tools/build-data.mjs
+          if ! git diff --quiet -- src/i18n/fr.data.js src/i18n/en.data.js \
+              src/analysis/surveillance-apps.data.js vendor/sql.js/sql-wasm.wasm.base64.js; then
+            echo "::error::Generated files are stale. Run 'npm run build:data' and commit the result."
+            git --no-pager diff --stat
+            exit 1
+          fi
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

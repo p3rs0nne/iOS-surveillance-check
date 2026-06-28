@@ -1,0 +1,15 @@
+{
+  "name": "ios-surveillance-web-check",
+  "version": "0.1.0",
+  "description": "Static, fully-local in-browser check for signs of interpersonal surveillance on an iPhone, from a sysdiagnose or local backup.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build:data": "node tools/build-data.mjs",
+    "validate:apps": "node tools/validate-app-list.mjs",
+    "check:network": "node tools/check-no-network.mjs",
+    "check": "npm run build:data && npm run validate:apps && npm run check:network",
+    "test:pipeline": "node test/run-pipeline.mjs"
+  }
+}

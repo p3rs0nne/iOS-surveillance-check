@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Surveillance app list",
+  "type": "object",
+  "required": ["schemaVersion", "listVersion", "apps", "mdmMarkers"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "listVersion": { "type": "string" },
+    "description": { "type": "string" },
+    "sources": { "type": "array", "items": { "type": "string" } },
+    "categories": { "type": "object", "additionalProperties": { "type": "string" } },
+    "apps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["names", "bundleIds", "category", "visibility"],
+        "properties": {
+          "names": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "bundleIds": { "type": "array", "items": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+$" } },
+          "category": { "type": "string", "enum": ["stalkerware", "parental-control", "family-locator"] },
+          "visibility": { "type": "string", "enum": ["covert", "overt"] },
+          "mdmMarkers": { "type": "array", "items": { "type": "string" } },
+          "references": { "type": "array", "items": { "type": "string" } },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "mdmMarkers": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

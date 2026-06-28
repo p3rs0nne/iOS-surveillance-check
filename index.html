@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <!-- Strict CSP: no network at all. The whole value of this tool is that nothing
+       about your phone ever leaves this device. connect-src 'none' blocks fetch/XHR/
+       WebSocket outright. 'wasm-unsafe-eval' only allows compiling our vendored
+       SQLite WASM locally — it does not permit any network access. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Vérifier mon iPhone</title>
+  <link rel="stylesheet" href="src/ui/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand" data-i18n="ui.appTitle">Vérifier mon iPhone</span>
+      <span id="lang-switch" class="lang-switch"></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="lead" data-i18n="ui.lead"></p>
+    <p><span class="privacy-note" data-i18n="ui.privacyPill"></span></p>
+
+    <section id="input-section">
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="tab-sysdiagnose" role="tab" aria-selected="true" aria-controls="dropzone-sysdiagnose" data-i18n="ui.tabSysdiagnose"></button>
+        <button class="tab" id="tab-backup" role="tab" aria-selected="false" aria-controls="dropzone-backup" data-i18n="ui.tabBackup"></button>
+      </div>
+
+      <label class="dropzone" id="dropzone-sysdiagnose">
+        <input type="file" id="file-sysdiagnose" accept=".gz,.tar.gz,application/gzip" hidden>
+        <span>
+          <span class="drop-prompt" data-i18n="ui.dropPrompt"></span><br>
+          <span class="muted small" data-i18n="ui.dropHintSysdiagnose"></span>
+        </span>
+      </label>
+
+      <p class="guide-link-row">
+        <button type="button" id="guide-link" class="link-btn" data-i18n="ui.guideLink"></button>
+      </p>
+
+      <label class="dropzone" id="dropzone-backup" hidden>
+        <input type="file" id="file-backup" webkitdirectory hidden>
+        <span>
+          <span class="drop-prompt" data-i18n="ui.dropHintBackup"></span><br>
+          <span class="muted small" data-i18n="ui.chooseFolder"></span>
+        </span>
+      </label>
+    </section>
+
+    <section id="status" hidden>
+      <progress id="progress"></progress>
+      <p id="status-text" class="muted"></p>
+    </section>
+
+    <section id="results" hidden></section>
+  </main>
+
+  <!-- "How to get this file" guide. Built from i18n at runtime by app.js. -->
+  <dialog id="guide-dialog" class="guide-dialog">
+    <div id="guide-content"></div>
+    <div class="guide-actions">
+      <button type="button" id="guide-close" class="btn" data-i18n="guide.close"></button>
+    </div>
+  </dialog>
+
+  <!-- Vendored SQLite (sql.js). Loaded as a classic script (allowed by script-src
+       'self') so it defines globalThis.initSqlJs; the WASM itself is fetched from
+       disk only when a TCC.db is actually parsed (lazy). No network involved. -->
+  <script src="vendor/sql.js/sql-wasm.js"></script>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+
+# Local scratch / generated previews (never committed)
+_report_preview.html
+_csptest*.html
+scratch-*.json
